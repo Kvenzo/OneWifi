@@ -3685,6 +3685,15 @@ bool is_mlo_config_matching(wifi_vap_info_t *main_vap, wifi_vap_info_t *vap,
   WPA3-Personal, WPA3-Transition, WPA3-Compatability AES-GCMP256 is required */
 static void mlo_check_modify_security_encr(wifi_vap_info_t *vap, wifi_dbg_type_t log_type)
 {
+
+    wifi_security_modes_t mode = vap->u.bss_info.security.mode;
+
+    if (mode != wifi_security_mode_wpa3_personal &&
+        mode != wifi_security_mode_wpa3_transition &&
+        mode != wifi_security_mode_wpa3_compatibility) {
+        return;
+    }
+
     if (vap->u.bss_info.security.encr < wifi_encryption_aes_gcmp256) {
         wifi_util_info_print(log_type,
             "%s:%d: vap_index=%d MLO config mismatch: encryption type %d,"
